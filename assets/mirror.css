@@ -1,0 +1,23 @@
+.mirror-form-status {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mirror-form-status.is-success {
+  color: #1f7a1f;
+}
+
+.mirror-form-status.is-error {
+  color: #b42318;
+}
+
+.mirror-form-status a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.wpr-form button[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

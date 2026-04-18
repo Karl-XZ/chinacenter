@@ -29,6 +29,8 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
 )
+MIRROR_CSS = '<link rel="stylesheet" href="/assets/mirror.css" media="all" />'
+MIRROR_JS = '<script src="/assets/mirror.js" defer></script>'
 
 
 def normalize_url(url: str) -> str:
@@ -135,6 +137,10 @@ def rewrite_html(html: str) -> str:
     }
     for old, new in replacements.items():
         html = html.replace(old, new)
+    if MIRROR_CSS not in html and "</head>" in html:
+        html = html.replace("</head>", f"    {MIRROR_CSS}\n</head>", 1)
+    if MIRROR_JS not in html and "</body>" in html:
+        html = html.replace("</body>", f"    {MIRROR_JS}\n</body>", 1)
     return html
 
 
